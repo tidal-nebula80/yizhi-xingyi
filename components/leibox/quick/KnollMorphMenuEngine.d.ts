@@ -1,0 +1,1 @@
+import type{MotionOptions,MotionController}from"../pixel/motion-runtime";export type QuickItem={key:string;label:string;desc:string;image:string};export type QuickOptions=MotionOptions&{items:QuickItem[];onAction:(key:string)=>void;onOpenChange?:(open:boolean)=>void};export function mountKnollMorphMenu(target:HTMLElement,options:QuickOptions):MotionController;

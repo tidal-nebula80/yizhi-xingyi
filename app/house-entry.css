@@ -1,0 +1,5 @@
+.cover-days { pointer-events: auto; display: flex; align-items: baseline; justify-content: inherit; gap: .4em; width: fit-content; margin: 0 auto clamp(6px, 1.7vh, 18px); color: var(--life-rose); font: inherit; font-size: 14px; min-height: 44px; align-content: center; padding: 5px 0; border: 0; background: transparent; cursor: pointer; }
+.cover-days strong { font: 700 clamp(32px, 4.2vw, 58px)/1 "Caveat", var(--home-body); font-variant-numeric: tabular-nums; }
+.cover-days.empty { align-items: center; }
+@media(min-width:900px) and (min-height:521px) { .cover-days { margin-inline: 0; } }
+.cover-days:focus-visible { outline: 2px solid var(--life-rose); outline-offset: 3px; }

@@ -1,0 +1,1 @@
+Derived from the user-provided Inline Phrase Morph / InlineTextMorph source. Torph 0.1.3 by Lochie Axon, MIT; full notice retained in TorphEngine.js. Demo brand stickers, embedded fonts and example English phrases excluded. Used with actual local scene and memory text.

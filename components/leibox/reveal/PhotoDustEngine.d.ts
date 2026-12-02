@@ -1,0 +1,1 @@
+export function createPhotoDust(canvas:HTMLCanvasElement,image:ImageBitmap,rect:{x:number;y:number;width:number;height:number},onDone:()=>void):()=>void;

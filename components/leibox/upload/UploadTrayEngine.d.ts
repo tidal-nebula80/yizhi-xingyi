@@ -1,0 +1,1 @@
+export type UploadFile={id:string;name:string;size:number;uri?:string};export function createUploadTray(host:HTMLElement,options:{files:UploadFile[];upload:(file:UploadFile,onProgress:(progress:number)=>void,signal:AbortSignal)=>Promise<void>;size?:number;gap?:number;haptics?:boolean;locale?:"zh"|"en"}):{destroy():void};

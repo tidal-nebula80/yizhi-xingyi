@@ -1,0 +1,13 @@
+import { shapes1 } from "./shapes1";
+import { shapes2 } from "./shapes2";
+import { shapes3 } from "./shapes3";
+import { shapes4 } from "./shapes4";
+import { shapes5 } from "./shapes5";
+import { shapes6 } from "./shapes6";
+import { shapes7 } from "./shapes7";
+import { shapes8 } from "./shapes8";
+import { shapes9 } from "./shapes9";
+import { shapes10 } from "./shapes10";
+import type { Silhouette } from "./places";
+export type Layers=readonly (readonly [string,string])[];
+export const shapes:Record<Silhouette,Layers>={...shapes1, ...shapes2, ...shapes3, ...shapes4, ...shapes5, ...shapes6, ...shapes7, ...shapes8, ...shapes9, ...shapes10};

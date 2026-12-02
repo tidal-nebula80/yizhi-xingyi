@@ -1,0 +1,1 @@
+export function createInlineTorph(document:Document,window:Window,trackAnimation:(node:Element,keyframes:Keyframe[],options:KeyframeAnimationOptions)=>Animation): {MorphController:new()=>{attach(node:HTMLElement,options:Record<string,unknown>):void;update(text:string):void;needsRecreate(options:Record<string,unknown>):boolean;destroy():void}};

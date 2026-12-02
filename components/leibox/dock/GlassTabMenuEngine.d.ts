@@ -1,0 +1,1 @@
+import type{MotionOptions,MotionController}from"../pixel/motion-runtime";export type DockOptions=MotionOptions&{onSelect?:(index:number)=>void;onAction?:(action:string)=>void;close?:boolean};export function mountGlassTabMenu(target:HTMLElement,options:DockOptions):Omit<MotionController,"update">&{update(options:Partial<DockOptions>):void};

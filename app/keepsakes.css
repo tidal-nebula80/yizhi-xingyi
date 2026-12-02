@@ -1,0 +1,86 @@
+.date-bookmark {
+  position:fixed; right:0; top:25%; z-index:4; min-height:44px; padding:10px 10px 10px 14px;
+  border:1px solid var(--life-border); border-right:0; border-radius:12px 0 0 12px;
+  background:var(--calendar-wash); color:var(--life-rose); font:16px/1.4 var(--home-display); writing-mode:vertical-rl; cursor:pointer;
+}
+.photo-back-corner {display:block; margin:10px 0 0 auto; min-height:44px; padding:8px 22px 8px 14px; border:1px solid var(--life-border);border-radius:3px 2px 12px 3px;background:linear-gradient(135deg,transparent 50%,var(--life-soft) 51%) right top/14px 14px no-repeat,var(--life-card);color:var(--life-rose);cursor:pointer;}
+.postcard-back {position:relative; padding:20px clamp(18px,5vw,38px);background:var(--life-card);overflow-wrap:anywhere;}
+.postcard-stamp {float:right; width:64px;height:76px;margin:0 0 10px 15px; padding:4px; border:2px dashed var(--life-border);rotate:4deg;}
+.postcard-stamp img {width:100%;height:100%;object-fit:cover;}
+.postcard-lines {min-height:100px; padding:4px 0;white-space:pre-wrap; background:repeating-linear-gradient(transparent 0 31px,var(--life-border) 32px);}
+.postcard-lines blockquote,.postcard-lines p {margin:0;line-height:32px;font:17px/32px var(--hand);color:var(--life-text);}
+.postcard-lines cite {display:block;text-align:right;color:var(--life-rose);}
+.postcard-back fieldset {clear:both;margin:18px 0 0;padding:0;border:0;}
+.postcard-back label,.memory-dates label {display:grid;gap:6px;margin:10px 0;color:var(--life-muted);}
+.postcard-authors {display:flex;gap:8px;}
+.postcard-authors button,.memory-dates>button,.memory-dates select {min-height:44px;border:1px solid var(--life-border);border-radius:12px;padding:8px 14px;background:var(--life-card);color:var(--life-text);cursor:pointer;}
+.postcard-authors button[aria-pressed=true] {color:var(--calendar-stamp);background:var(--calendar-wash);border-color:var(--calendar-stamp);}
+.postcard-back textarea {resize:vertical;padding:10px;border-radius:10px;border:1px solid var(--life-input-border);background:var(--life-card);color:var(--life-text);font:16px/1.7 var(--home-body);}
+.postcard-back [role=status]:empty {display:none;}
+.window-flower {position:absolute;left:21%;top:35%;width:14%;min-width:44px;min-height:44px;padding:0;border:0;background:transparent;cursor:pointer;z-index:2;}
+.window-flower svg {display:block;width:100%;filter:drop-shadow(1px 3px 2px #67534724);}
+.memory-dates {padding:16px clamp(14px,4vw,32px) 26px;color:var(--life-text);}
+.memory-dates .rdp-root {max-width:390px;margin:auto;position:relative;}
+.memory-dates .rdp-nav {display:flex;position:absolute;top:0;right:0;}
+.memory-dates .rdp-nav button,.memory-dates .rdp-day_button {border:0;border-radius:12px;min-height:42px;background:transparent;color:var(--life-text);cursor:pointer;}
+.memory-dates .rdp-nav button {width:44px;fill:var(--life-rose);}
+.memory-dates .rdp-month_caption {height:46px;display:flex;align-items:center;font:22px var(--home-display);}
+.memory-dates .rdp-month_caption { visibility:hidden; }
+.calendar-choices { position:relative; z-index:1; max-width:390px; height:46px; margin:0 auto -46px; display:flex; align-items:center; gap:6px; pointer-events:none; }
+.calendar-choice { position:relative; pointer-events:auto; }
+.calendar-choice button { min-height:42px; padding:5px 9px; border:1px solid var(--life-border); border-radius:10px; background:var(--life-card); color:var(--life-text); font:18px/1.4 var(--home-display); cursor:pointer; }
+.calendar-options { position:absolute; top:100%; left:0; min-width:100%; max-height:min(40dvh,270px); overflow:auto; overscroll-behavior:contain; border:1px solid var(--life-border); border-radius:10px; background:var(--life-card); }
+.calendar-options button { display:block; width:100%; border:0; border-radius:0; white-space:nowrap; }
+.calendar-options button:is(:hover,:focus-visible,[aria-pressed=true]) { color:var(--calendar-stamp); background:var(--calendar-wash); }
+.memory-dates table {table-layout:fixed;border-collapse:collapse;width:100%;}
+.memory-dates th {font-size:13px;font-weight:400;color:var(--life-muted);}
+.memory-dates td {padding:0;}
+.memory-dates .rdp-day_button {width:100%;position:relative;font:600 16px var(--home-body);}
+.memory-dates .is-stamped button::after {content:"♥";color:var(--calendar-stamp);font-size:9px;position:absolute;bottom:0;left:50%;transform:translateX(-50%);}
+.memory-dates .rdp-selected button {background:var(--calendar-wash);color:var(--calendar-stamp);}
+.memory-dates>button {display:block;width:100%;margin:7px 0;text-align:left;overflow-wrap:anywhere;}
+.memory-dates>button small {color:var(--life-rose);margin-right:12px;}
+.memory-dates h2 {font:22px var(--home-display);margin-bottom:12px;}
+@media(prefers-reduced-motion:no-preference){.postcard-back{transform-origin:right center;animation:turn-photo-back .25s ease-out;}@keyframes turn-photo-back{from{transform:perspective(700px) rotateY(-14deg);opacity:.6;}}}
+.directory-trigger{pointer-events:auto;flex:none;min-height:44px;background:transparent;border:0;color:var(--life-muted);cursor:pointer;padding:0 3px;white-space:nowrap}
+.directory-trigger span{font-family:inherit;font-size:13px;text-decoration:underline;text-underline-offset:4px}
+.chapter-navigation:has(.directory-trigger) .room-dots{min-width:0;overflow-x:auto;justify-content:flex-start;scrollbar-width:thin}
+.book-directory{padding:8px 0 16px;color:var(--life-text)}
+.book-directory input{width:100%;font:inherit;color:inherit;background:var(--life-card);border:1px solid var(--life-border);border-radius:5px;padding:10px 12px}
+.book-directory>small{display:block;color:var(--life-muted);margin:12px 0 6px}
+.book-directory ol{margin:0;padding:0;list-style:none;border-top:1px solid var(--life-border);background:linear-gradient(90deg,transparent 11%,color-mix(in srgb,var(--life-border) 28%,transparent) 12%,transparent 14%)}
+.book-directory li{border-bottom:1px solid var(--life-border)}
+.book-directory li button{width:100%;display:flex;align-items:center;gap:14px;min-height:65px;text-align:left;background:transparent;color:inherit;border:0;padding:8px;cursor:pointer}
+.book-directory li button:hover,.book-directory li button[aria-current=page]{background:var(--life-card)}
+.directory-number{font:21px Caveat,cursive;color:var(--life-muted);min-width:24px}
+.book-directory [aria-current=page] .directory-number{color:var(--life-rose);text-decoration:underline;text-underline-offset:4px}
+.directory-copy{min-width:0;flex:1;display:grid;gap:5px}
+.directory-copy strong,.directory-copy span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.directory-copy strong{font-size:16px;font-weight:600}
+.directory-copy span{color:var(--life-muted);font-size:13px}
+.directory-photo{height:44px;width:44px;object-fit:cover;border:2px solid var(--life-card);transform:rotate(2deg)}
+
+
+.date-bookmark.edition-bookmark{top:calc(25% + 92px);background:var(--life-card);color:var(--life-text)}
+.edition-picker,.edition-note{display:grid;gap:10px;padding:18px clamp(16px,4vw,30px) 26px;overflow:auto}
+.edition-picker input,.edition-note textarea,.edition-note select{box-sizing:border-box;width:100%;padding:10px 12px;background:var(--life-card);color:var(--life-text);border:1px solid var(--life-border);border-radius:5px;font:inherit}
+.edition-picker button{display:flex;align-items:center;gap:12px;text-align:left;min-height:60px;border:0;border-bottom:1px solid var(--life-border);background:transparent;color:var(--life-text);cursor:pointer}
+.edition-picker canvas{width:62px;height:62px;flex:none;background:#f5f0e7;border-radius:3px}
+.edition-picker strong,.edition-picker small{display:block}.edition-picker small{color:var(--life-muted);margin-top:3px}.edition-picker b{margin-left:auto}
+.edition-note label{display:grid;gap:8px;color:var(--life-text)}.edition-note textarea{resize:vertical}.chapter-navigation:has(.room-dots button:nth-child(7)) .room-dots{min-width:0;max-width:60vw;overflow-x:auto;justify-content:flex-start;scrollbar-width:thin}
+
+.slip-edit{border:0;background:transparent;padding:3px 0 3px 6px;font:inherit;text-decoration:underline;text-underline-offset:3px;color:var(--life-muted);cursor:pointer;white-space:nowrap}
+.slip-meta-end{display:flex;align-items:center;gap:6px}.slip-meta>span:first-child{min-width:0;overflow-wrap:anywhere}
+.edition-note input:not([type=file]){font:inherit;color:var(--life-text);background:var(--life-card);border:1px solid var(--life-border);border-radius:5px;padding:10px 12px}
+.edition-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.edition-photos:empty{display:none}.edition-photos figure{margin:0;position:relative}.edition-photos img{width:100%;max-height:280px;object-fit:contain;background:var(--life-card);display:block}.edition-photos figure button{position:absolute;right:3px;top:3px;border:1px solid var(--life-border);border-radius:50%;background:var(--life-card);color:var(--life-text);height:30px;width:30px;cursor:pointer}
+
+.edition-group{display:flex;align-items:center;gap:12px;color:var(--life-text)}
+.edition-group select{flex:1;min-width:0;min-height:44px;padding:6px 10px;border:1px solid var(--life-border);border-radius:5px;color:var(--life-text);background:var(--life-card);font:inherit}
+
+.edition-filters { display:flex; flex-wrap:wrap; gap:10px 14px; }
+.edition-filters label { flex:1 1 135px; gap:6px; font-size:13px; }
+.edition-result-count { color:var(--life-muted); }
+.edition-pagination { display:flex; align-items:center; justify-content:space-between; }
+.edition-pagination button { min-height:44px; padding:0 12px; }
+.edition-pagination button:disabled { opacity:.45; cursor:default; }
+.edition-place:focus-visible { outline:2px solid var(--life-rose); outline-offset:2px; }

@@ -1,0 +1,1 @@
+import type{MotionOptions,MotionController}from"../pixel/motion-runtime";export type RoseOptions=MotionOptions&{loginReveal?:boolean;onReveal?:()=>void;title?:string;author?:string;recipient?:string;holdDuration?:number;onRead?:()=>void};export function mountRoseSeal(target:HTMLElement,options:RoseOptions):MotionController;

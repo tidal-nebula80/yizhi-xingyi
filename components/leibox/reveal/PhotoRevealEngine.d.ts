@@ -1,0 +1,1 @@
+import type{MotionController,MotionOptions}from"../pixel/motion-runtime";export function mountImageDustDisintegration(target:HTMLElement,options:MotionOptions&{src:string;alt:string;aspect?:number}):MotionController;
