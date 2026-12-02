@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一纸星意 · 手机访问测试</title>
+<style>
+html{background:#faf5eb;color:#332d29;font:17px/1.6 system-ui,sans-serif}main{max-width:34rem;margin:6vh auto;padding:0 1rem}h1{font:600 1.75rem/1.3 serif}img{display:block;width:100%;height:auto;margin:1rem 0;border-radius:8px}button{font:inherit;padding:.45rem 1rem;border:1px solid #67452e;border-radius:6px;background:#67452e;color:white}
+</style>
+<main><h1>一纸星意 · 手机访问测试</h1>
+<p>点下方按钮，测三次影院场景图的下载时间。切换 Wi-Fi 或流量后可以再测。</p>
+<button id="run">开始测试</button><ol id="results" aria-live="polite"></ol><img id="scene" alt="小屋里的影院场景" hidden style="display:none">
+</main>
+<script>
+const button = document.querySelector('#run');
+const results = document.querySelector('#results');
+const scene = document.querySelector('#scene');
+async function measure() {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  const start = performance.now();
+  try {
+    const response = await fetch('cinema.webp?t=' + Date.now(), {cache:'no-store',signal:controller.signal});
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const photo = await response.blob();
+    if (photo.size !== 117266) throw new Error('图片下载不完整');
+    const seconds = ((performance.now() - start) / 1000).toFixed(2);
+    if (scene.src.startsWith('blob:')) URL.revokeObjectURL(scene.src);
+    scene.src = URL.createObjectURL(photo);
+    scene.hidden = false;
+    scene.style.display = 'block';
+    return seconds + ' 秒';
+  } catch (e) {
+    return e.name === 'AbortError' ? '超过 15 秒' : '失败（' + e.message + '）';
+  } finally { clearTimeout(timeout); }
+}
+button.onclick = async () => {
+  button.disabled = true;
+  results.textContent = '';
+  try {
+    for (let i = 0; i < 3; i++) {
+      const item = document.createElement('li');
+      results.appendChild(item);
+      item.textContent = '下载中…';
+      item.textContent = await measure();
+    }
+  } finally { button.textContent = '再测一次'; button.disabled = false; }
+};
+</script>
+</html>
