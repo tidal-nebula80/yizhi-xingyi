@@ -1,0 +1,7 @@
+{
+  "name": "yizhi-xingyi-mobile-test",
+  "private": true,
+  "scripts": {
+    "build": "node -e \"for (const file of ['public/index.html', 'public/cinema.webp']) require('node:fs').accessSync(file)\""
+  }
+}
